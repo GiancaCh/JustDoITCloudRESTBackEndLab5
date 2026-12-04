@@ -73,5 +73,25 @@ public class TaskService {
 
         taskRepository.deleteById(id);
     }
+    // Parte 1 (lab 5)
+    // GET
+    public Optional<Task> getTaskByIdForUser(Long userId, Long id) {
+        return getTaskById(id)
+                .filter(task -> userId != null && userId.equals(task.getUserId()));
+    }
 
+    // PATCH
+    public Optional<Task> updateTaskForUser(Long userId, Long id, Task updatedTask) {
+        return getTaskByIdForUser(userId, id)
+                .map(task -> updateTaskFields(id, updatedTask));
+    }
+
+    // DELETE
+    public boolean deleteTaskForUser(Long userId, Long id) {
+        if (getTaskByIdForUser(userId, id).isEmpty()) {
+            return false;
+        }
+        deleteTaskById(id);
+        return true;
+    }
 }
